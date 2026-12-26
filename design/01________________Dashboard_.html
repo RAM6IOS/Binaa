@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم — بناء | Binaa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c4525ceafa6b3c7f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'concrete': '#F3F0E8',
+        'graphite': '#252D30',
+        'olive': '#788575',
+        'safety-orange': '#E99A38',
+        'white': '#FFFFFF',
+        'primary': '#252D30',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE4E8',
+        'on-primary-container': '#151D20',
+        'secondary': '#556253',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D9E6D4',
+        'on-secondary-container': '#131E13',
+        'accent': '#E99A38',
+        'on-accent': '#252D30',
+        'accent-container': '#FFEEDF',
+        'on-accent-container': '#482900',
+        'surface': '#F3F0E8',
+        'surface-container-low': '#FEFCF8',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E5E2DA',
+        'on-surface': '#252D30',
+        'on-surface-variant': '#5F5E58',
+        'outline': '#787771',
+        'outline-variant': '#C9C6BF',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#003916',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['32px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Right-side RTL Sidebar (Desktop) -->
+    <aside class="hidden lg:flex lg:w-64 shrink-0 bg-primary text-on-primary flex-col justify-between min-h-screen border-l border-outline-variant">
+      <div>
+        <div class="px-gutter-lg py-gutter-lg border-b border-on-primary/15 flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-accent text-on-accent flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="font-headline text-title-md text-on-primary leading-tight">بناء — Binaa</div>
+            <div class="font-body text-body-sm text-on-primary/70">إدارة مشاريع البناء</div>
+          </div>
+        </div>
+
+        <nav class="p-gutter-md flex flex-col gap-gutter-xs" aria-label="القائمة الرئيسية">
+          <a href="../dashboard/Dashboard.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-on-primary/10 text-on-primary border-r-4 border-accent font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>لوحة التحكم</span>
+          </a>
+          <a href="../projects-list/ProjectsList.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+            <span>المشاريع</span>
+          </a>
+          <a href="../planning/Planning.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span>التخطيط</span>
+          </a>
+          <a href="../daily-reports/DailyReportsList.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span>التقارير اليومية</span>
+          </a>
+          <a href="../metres/Metres.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">straighten</span>
+            <span>الكميات — Métrés</span>
+          </a>
+          <a href="../attachements/Attachements.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span>كشوفات الأشغال</span>
+          </a>
+          <a href="../situations/Situations.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span>وضعيات الأشغال</span>
+          </a>
+          <a href="../resources/Resources.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span>الموارد</span>
+          </a>
+          <a href="../documents/Documents.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span>الوثائق</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-on-primary/15">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="w-8 h-8 rounded-full bg-olive text-on-primary flex items-center justify-center font-label text-label-md shrink-0">ك.ب</div>
+          <div class="min-w-0">
+            <div class="font-label text-label-md text-on-primary truncate">م. كريم بن علي</div>
+            <div class="font-body text-body-sm text-on-primary/70 truncate">مهندس موقع — Ingénieur</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="bg-surface-container border-b border-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="فتح القائمة" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface leading-tight" data-design-text-token="headline-md">لوحة التحكم</h1>
+            <p class="font-body text-body-sm text-on-surface-variant hidden sm:block" data-design-text-token="body-sm">نظرة عامة على مشاريعك ونشاطها.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="relative hidden md:block">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="بحث في المشاريع والتقارير..." class="w-64 pr-9 pl-gutter-md py-1.5 rounded bg-surface-container-low text-on-surface placeholder:text-on-surface-variant border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-sm">
+          </div>
+
+          <div class="relative">
+            <button type="button" onclick="toggleNotifications()" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span class="absolute -top-1 -left-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-accent text-on-accent font-mono text-mono-sm tabular-nums">3</span>
+            </button>
+            <div id="notif-popover" hidden class="absolute left-0 mt-2 w-80 bg-surface-container border border-outline-variant rounded-md shadow-lg p-gutter-md z-30">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant mb-gutter-sm">
+                <span class="font-title text-title-sm text-on-surface">التنبيهات الهندسية</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">3 جديدة</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="text-body-sm text-on-surface border-r-2 border-accent pr-gutter-sm">تأخر في نشاط الحفر — مشروع سطيف (42%)</li>
+                <li class="text-body-sm text-on-surface border-r-2 border-secondary pr-gutter-sm">تم تسجيل التقرير اليومي #DR-2026-084 — البليدة</li>
+                <li class="text-body-sm text-on-surface border-r-2 border-outline-variant pr-gutter-sm">وضعية الأشغال رقم 04 جاهزة للمراجعة</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="relative">
+            <button type="button" onclick="toggleProfileMenu()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded border border-outline-variant bg-surface-container hover:bg-surface-container-low">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">ك</span>
+              <span class="hidden sm:inline font-label text-label-md text-on-surface">كريم بن علي</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-popover" hidden class="absolute left-0 mt-2 w-60 bg-surface-container border border-outline-variant rounded-md shadow-lg p-gutter-sm z-30">
+              <div class="px-gutter-sm py-gutter-xs border-b border-outline-variant mb-gutter-xs">
+                <div class="font-title text-title-sm text-on-surface">تبديل زاوية العرض</div>
+                <div class="font-body text-body-sm text-on-surface-variant">واجهة موحدة لجميع الأدوار</div>
+              </div>
+              <button type="button" onclick="switchRole(&#39;مهندس موقع — Ingénieur&#39;)" class="w-full text-right px-gutter-sm py-1.5 rounded hover:bg-surface-container-low font-body text-body-sm text-on-surface">مهندس موقع (Ingénieur)</button>
+              <button type="button" onclick="switchRole(&#39;مسير أشغال — Conducteur&#39;)" class="w-full text-right px-gutter-sm py-1.5 rounded hover:bg-surface-container-low font-body text-body-sm text-on-surface">مسير أشغال (Conducteur)</button>
+              <button type="button" onclick="switchRole(&#39;مقاول — Entrepreneur&#39;)" class="w-full text-right px-gutter-sm py-1.5 rounded hover:bg-surface-container-low font-body text-body-sm text-on-surface">مقاول (Entrepreneur)</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- Quick Actions & Active Role Banner -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md bg-surface-container border border-outline-variant rounded-md p-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">verified_user</span>
+            <div>
+              <span class="font-label text-label-md text-on-surface-variant">الدور الحالي:</span>
+              <span id="current-role-label" class="font-title text-title-sm text-on-surface mr-1">مهندس موقع — Ingénieur</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="../create-daily-report/CreateDailyReport.html" data-component-id="button-accent" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-accent text-on-accent font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-lg">إنشاء تقرير يومي</span>
+            </a>
+            <a href="../projects-list/ProjectsList.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>
+              <span>عرض المشاريع</span>
+            </a>
+            <a href="../planning/Planning.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timeline</span>
+              <span>متابعة التقدم</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Summary KPI Cards -->
+        <section aria-label="مؤشرات المشاريع" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm text-on-surface-variant" data-design-text-token="title-sm">إجمالي المشاريع</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">folder_copy</span>
+            </div>
+            <div class="font-display text-display-sm text-on-surface tabular-nums" data-design-text-token="display-sm">5</div>
+            <div class="font-body text-body-sm text-on-surface-variant">قيمة إجمالية: <span class="font-mono text-mono-sm tabular-nums">220,500,000 DZD</span></div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm text-on-surface-variant" data-design-text-token="title-sm">المشاريع النشطة</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">engineering</span>
+            </div>
+            <div class="font-display text-display-sm text-on-surface tabular-nums" data-design-text-token="display-sm">2</div>
+            <div class="font-body text-body-sm text-secondary">البليدة (65%) و وهران (58%)</div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm text-on-surface-variant" data-design-text-token="title-sm">المشاريع المكتملة</span>
+              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="font-display text-display-sm text-on-surface tabular-nums" data-design-text-token="display-sm">1</div>
+            <div class="font-body text-body-sm text-on-surface-variant">إعادة تأهيل مبنى إداري — الجزائر</div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-accent rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm text-on-accent-container" data-design-text-token="title-sm">مشاريع تتطلب الانتباه</span>
+              <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">warning</span>
+            </div>
+            <div class="font-display text-display-sm text-on-surface tabular-nums" data-design-text-token="display-sm">1</div>
+            <div class="font-body text-body-sm text-on-accent-container">تصريف مياه الأمطار — سطيف (متأخر)</div>
+          </article>
+        </section>
+
+        <!-- Main Grid: Progress Chart + Active Projects -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Project Progress Overview Chart -->
+          <section class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">تقدم الأشغال المخطط مقابل الفعلي</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Suivi d&#39;avancement global — نسبة الإنجاز حسب المشروع</p>
+              </div>
+              <a href="../planning/Planning.html" class="font-label text-label-md text-secondary hover:underline">فتح التخطيط</a>
+            </div>
+
+            <!-- Clean Engineering Bar Chart -->
+            <div class="flex flex-col gap-gutter-md pt-gutter-xs">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-medium text-on-surface">تهيئة طريق داخلي — البليدة</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums">فعلي 65% / مخطط 70%</span>
+                </div>
+                <div class="w-full h-3 bg-surface-container-high rounded-sm overflow-hidden flex">
+                  <div class="bg-secondary h-full" style="width: 65%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-medium text-on-surface">شبكة تصريف مياه الأمطار — سطيف <span class="text-on-accent-container bg-accent-container px-1.5 py-0.5 rounded-sm text-label-sm mr-1">تأخر</span></span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums">فعلي 42% / مخطط 60%</span>
+                </div>
+                <div class="w-full h-3 bg-surface-container-high rounded-sm overflow-hidden flex">
+                  <div class="bg-accent h-full" style="width: 42%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-medium text-on-surface">تهيئة مساحة خارجية — وهران</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums">فعلي 58% / مخطط 55%</span>
+                </div>
+                <div class="w-full h-3 bg-surface-container-high rounded-sm overflow-hidden flex">
+                  <div class="bg-secondary h-full" style="width: 58%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-medium text-on-surface">إعادة تأهيل مبنى إداري — الجزائر</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums">فعلي 100% / مخطط 100%</span>
+                </div>
+                <div class="w-full h-3 bg-surface-container-high rounded-sm overflow-hidden flex">
+                  <div class="bg-primary h-full" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-outline-variant text-body-sm text-on-surface-variant">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-secondary"></span>سير طبيعي</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-accent"></span>يتطلب الانتباه / تأخر</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-primary"></span>مكتمل</span>
+            </div>
+          </section>
+
+          <!-- Featured Active Project Card (Editorial Engineering Accent) -->
+          <section class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+            <div class="h-40 w-full relative overflow-hidden border-b border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmuRlDlsNKCaN-kjNpShLJETtnnj1eH5UZA2-wgyFOJKvutKqyWuxbmWwMdyI5RJtYPF3AyJ4BY7texGHyO732MrSGaogQotpN24s4LfI9bYvG4Lv6phOWsno45Ij2vEoTRuJOP0w6Wb95VPbmUqNlgpYxO18kYsWwHTABq_FirdaeQ8dQYbZXlVoFqmyIgb6u_CDI_axt7msG_3vv86JK1QBS4KGRyBtjnIYKhRiCM1uUIWVA01-wbWM" alt="مشروع تهيئة طريق داخلي — البليدة" class="w-full h-full object-cover" data-stitch-original-src="2b80b1cdb5ef938a===../../images/site_road_blida.jpg">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                  <span class="font-mono text-mono-sm text-on-surface-variant">PRJ-2026-014</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">نشط</span>
+                </div>
+                <h2 class="font-title text-title-md text-on-surface mb-gutter-xs">مشروع تهيئة طريق داخلي — البليدة</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">صاحب المشروع: مديرية الأشغال العمومية لولاية البليدة</p>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-sm py-gutter-sm border-y border-outline-variant text-center">
+                <div>
+                  <div class="font-body text-body-sm text-on-surface-variant">الإنجاز</div>
+                  <div class="font-mono text-mono-md text-on-surface tabular-nums">65%</div>
+                </div>
+                <div>
+                  <div class="font-body text-body-sm text-on-surface-variant">التقارير</div>
+                  <div class="font-mono text-mono-md text-on-surface tabular-nums">84</div>
+                </div>
+                <div>
+                  <div class="font-body text-body-sm text-on-surface-variant">التسليم</div>
+                  <div class="font-mono text-mono-md text-on-surface tabular-nums">2026-11</div>
+                </div>
+              </div>
+              <a href="../project-details/ProjectDetails.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+                <span>فتح مساحة عمل المشروع</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Bottom Grid: Recent Daily Reports + Recent Activity -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Recent Daily Reports -->
+          <section class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface">أحدث التقارير اليومية — Rapports Journaliers</h2>
+              <a href="../daily-reports/DailyReportsList.html" class="font-label text-label-md text-secondary hover:underline">عرض الكل</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface-variant">المرجع</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface-variant">المشروع</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface-variant">التاريخ</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface-variant">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container-low">
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm tabular-nums">DR-2026-084</td>
+                    <td class="px-gutter-sm py-gutter-sm font-body text-body-sm">تهيئة طريق داخلي — البليدة</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm tabular-nums">2026-12-25</td>
+                    <td class="px-gutter-sm py-gutter-sm"><span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">معتمد</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low">
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm tabular-nums">DR-2026-083</td>
+                    <td class="px-gutter-sm py-gutter-sm font-body text-body-sm">شبكة تصريف مياه الأمطار — سطيف</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm tabular-nums">2026-12-24</td>
+                    <td class="px-gutter-sm py-gutter-sm"><span class="px-2 py-0.5 rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">ملاحظات</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low">
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm tabular-nums">DR-2026-082</td>
+                    <td class="px-gutter-sm py-gutter-sm font-body text-body-sm">تهيئة مساحة خارجية — وهران</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm tabular-nums">2026-12-24</td>
+                    <td class="px-gutter-sm py-gutter-sm"><span class="px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">قيد المراجعة</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Recent Project Activity -->
+          <section class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface">النشاط الأخير في الورشات</h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant">آخر 48 ساعة</span>
+            </div>
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-secondary mt-2 shrink-0"></span>
+                <div>
+                  <div class="font-body text-body-md text-on-surface">تحديث كميات طبقة الأساس الحصوية (GNT 0/31.5)</div>
+                  <div class="font-body text-body-sm text-on-surface-variant">مشروع البليدة • منذ ساعتين</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-accent mt-2 shrink-0"></span>
+                <div>
+                  <div class="font-body text-body-md text-on-surface">تسجيل تأخر بسبب الأمطار في قطاع الحفر B2</div>
+                  <div class="font-body text-body-sm text-on-surface-variant">مشروع سطيف • منذ 5 ساعات</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-primary mt-2 shrink-0"></span>
+                <div>
+                  <div class="font-body text-body-md text-on-surface">إرفاق مخطط التنفيذ المحدث (Plan d&#39;exécution v3)</div>
+                  <div class="font-body text-body-sm text-on-surface-variant">مشروع وهران • أمس</div>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" class="m-0 mr-auto h-full max-h-screen w-72 bg-primary text-on-primary p-0 border-l border-outline-variant backdrop:bg-primary/50">
+    <div class="p-gutter-lg border-b border-on-primary/15 flex items-center justify-between">
+      <span class="font-headline text-title-md text-on-primary">بناء — Binaa</span>
+      <button type="button" onclick="this.closest(&#39;dialog&#39;).close()" aria-label="إغلاق القائمة" class="w-8 h-8 rounded flex items-center justify-center text-on-primary hover:bg-on-primary/10">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <nav class="p-gutter-md flex flex-col gap-gutter-xs">
+      <a href="../dashboard/Dashboard.html" class="px-gutter-md py-gutter-sm rounded bg-on-primary/10 text-on-primary border-r-4 border-accent font-label text-label-lg">لوحة التحكم</a>
+      <a href="../projects-list/ProjectsList.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">المشاريع</a>
+      <a href="../planning/Planning.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">التخطيط</a>
+      <a href="../daily-reports/DailyReportsList.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">التقارير اليومية</a>
+      <a href="../metres/Metres.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">الكميات — Métrés</a>
+      <a href="../attachements/Attachements.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">كشوفات الأشغال</a>
+      <a href="../situations/Situations.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">وضعيات الأشغال</a>
+      <a href="../resources/Resources.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">الموارد</a>
+      <a href="../documents/Documents.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">الوثائق</a>
+    </nav>
+  </dialog>
+
+  <script>
+    function toggleNotifications() {
+      const el = document.getElementById('notif-popover');
+      document.getElementById('profile-popover').hidden = true;
+      el.hidden = !el.hidden;
+    }
+    function toggleProfileMenu() {
+      const el = document.getElementById('profile-popover');
+      document.getElementById('notif-popover').hidden = true;
+      el.hidden = !el.hidden;
+    }
+    function switchRole(roleText) {
+      document.getElementById('current-role-label').textContent = roleText;
+      document.getElementById('profile-popover').hidden = true;
+    }
+  </script>
+
+
+</body></html>

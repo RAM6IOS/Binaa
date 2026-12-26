@@ -1,0 +1,6 @@
+{
+  "name": "بناء — Binaa",
+  "description": "نظام متكامل لإدارة مشاريع البناء والأشغال العمومية: لوحة التحكم، المشاريع، التخطيط، التقارير اليومية، الكميات، كشوفات ووضعيات الأشغال، الموارد والوثائق.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

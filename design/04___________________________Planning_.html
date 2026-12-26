@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التخطيط ومتابعة التقدم — بناء | Binaa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c4525ceafa6b3c7f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'concrete': '#F3F0E8',
+        'graphite': '#252D30',
+        'olive': '#788575',
+        'safety-orange': '#E99A38',
+        'white': '#FFFFFF',
+        'primary': '#252D30',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE4E8',
+        'on-primary-container': '#151D20',
+        'secondary': '#556253',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D9E6D4',
+        'on-secondary-container': '#131E13',
+        'accent': '#E99A38',
+        'on-accent': '#252D30',
+        'accent-container': '#FFEEDF',
+        'on-accent-container': '#482900',
+        'surface': '#F3F0E8',
+        'surface-container-low': '#FEFCF8',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E5E2DA',
+        'on-surface': '#252D30',
+        'on-surface-variant': '#5F5E58',
+        'outline': '#787771',
+        'outline-variant': '#C9C6BF',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#003916',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['32px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <aside class="hidden lg:flex lg:w-64 shrink-0 bg-primary text-on-primary flex-col justify-between min-h-screen border-l border-outline-variant">
+      <div>
+        <div class="px-gutter-lg py-gutter-lg border-b border-on-primary/15 flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-accent text-on-accent flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"></path></svg>
+          </div>
+          <div>
+            <div class="font-headline text-title-md text-on-primary leading-tight">بناء — Binaa</div>
+            <div class="font-body text-body-sm text-on-primary/70">إدارة مشاريع البناء</div>
+          </div>
+        </div>
+        <nav class="p-gutter-md flex flex-col gap-gutter-xs" aria-label="القائمة الرئيسية">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>لوحة التحكم</span></a>
+          <a href="../projects-list/ProjectsList.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">apartment</span><span>المشاريع</span></a>
+          <a href="../planning/Planning.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-on-primary/10 text-on-primary border-r-4 border-accent font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span>التخطيط</span></a>
+          <a href="../daily-reports/DailyReportsList.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">assignment</span><span>التقارير اليومية</span></a>
+          <a href="../metres/Metres.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">straighten</span><span>الكميات — Métrés</span></a>
+          <a href="../attachements/Attachements.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">fact_check</span><span>كشوفات الأشغال</span></a>
+          <a href="../situations/Situations.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>وضعيات الأشغال</span></a>
+          <a href="../resources/Resources.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">groups</span><span>الموارد</span></a>
+          <a href="../documents/Documents.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">folder_open</span><span>الوثائق</span></a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-on-primary/15">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="w-8 h-8 rounded-full bg-olive text-on-primary flex items-center justify-center font-label text-label-md shrink-0">ك.ب</div>
+          <div class="min-w-0">
+            <div class="font-label text-label-md text-on-primary truncate">م. كريم بن علي</div>
+            <div class="font-body text-body-sm text-on-primary/70 truncate">مهندس موقع — Ingénieur</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface-container border-b border-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="فتح القائمة" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface leading-tight">التخطيط ومتابعة التقدم</h1>
+            <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Planning &amp; Suivi d&#39;avancement — مشروع تهيئة طريق داخلي (البليدة)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs bg-surface-container-low border border-outline-variant rounded p-1">
+          <button type="button" id="btn-view-gantt" onclick="switchView(&#39;gantt&#39;)" class="px-gutter-sm py-1 rounded bg-primary text-on-primary font-label text-label-md">مخطط جانت</button>
+          <button type="button" id="btn-view-list" onclick="switchView(&#39;list&#39;)" class="px-gutter-sm py-1 rounded text-on-surface-variant font-label text-label-md">جدول الأنشطة</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- Filters -->
+        <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" onclick="filterActivities(&#39;all&#39;, this)" class="act-filter px-gutter-md py-1.5 rounded bg-primary text-on-primary font-label text-label-md">جميع الأنشطة (5)</button>
+            <button type="button" onclick="filterActivities(&#39;متأخر&#39;, this)" class="act-filter px-gutter-md py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-md">أنشطة متأخرة (1)</button>
+            <button type="button" onclick="filterActivities(&#39;قيد التنفيذ&#39;, this)" class="act-filter px-gutter-md py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-md">قيد التنفيذ (2)</button>
+            <button type="button" onclick="filterActivities(&#39;مكتمل&#39;, this)" class="act-filter px-gutter-md py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-md">مكتمل (2)</button>
+          </div>
+          <div class="flex items-center gap-gutter-md text-body-sm text-on-surface-variant">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-primary"></span>مكتمل</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-secondary"></span>في الموعد</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-accent"></span>متأخر</span>
+          </div>
+        </section>
+
+        <!-- Gantt Timeline View -->
+        <section id="view-gantt" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <div class="min-w-[820px]">
+              <div class="grid grid-cols-12 bg-surface-container-low border-b border-outline-variant px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">
+                <div class="col-span-4">النشاط والمسؤول</div>
+                <div class="col-span-2 text-center">المخطط</div>
+                <div class="col-span-5 grid grid-cols-5 text-center font-mono text-mono-sm">
+                  <span>مارس</span><span>ماي</span><span>جويلية</span><span>سبتمبر</span><span>نوفمبر</span>
+                </div>
+                <div class="col-span-1 text-left">التقدم</div>
+              </div>
+              <div id="gantt-rows" class="divide-y divide-outline-variant">
+                <!-- Rows populated cleanly -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- List View -->
+        <section id="view-list" hidden class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">النشاط</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">تاريخ البدء</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">تاريخ الانتهاء</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">المسؤول</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">التقدم</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">الحالة</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">تحديث</th>
+                </tr>
+              </thead>
+              <tbody id="list-rows" class="divide-y divide-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Activity Detail & Progress Update Modal -->
+  <dialog id="activity-modal" class="bg-surface-container text-on-surface border border-outline-variant rounded-md p-0 w-full max-w-md backdrop:bg-primary/50">
+    <form onsubmit="saveActivityProgress(event)">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant">
+        <h2 id="modal-act-title" class="font-title text-title-md text-on-surface">تفاصيل النشاط</h2>
+        <button type="button" onclick="this.closest(&#39;dialog&#39;).close()" class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </header>
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="text-body-sm text-on-surface-variant" id="modal-act-meta"></div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md">نسبة التقدم الفعلي (%)</span>
+          <input id="modal-act-progress" type="number" min="0" max="100" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-low font-mono text-mono-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md">الحالة</span>
+          <select id="modal-act-status" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-low font-body text-body-md">
+            <option value="مكتمل">مكتمل</option>
+            <option value="قيد التنفيذ">قيد التنفيذ</option>
+            <option value="متأخر">متأخر</option>
+          </select>
+        </label>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface-container-low">
+        <button type="button" onclick="this.closest(&#39;dialog&#39;).close()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container font-label text-label-lg">إلغاء</button>
+        <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-accent text-on-accent font-label text-label-lg">تحديث التقدم</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="mobile-nav-drawer" class="m-0 mr-auto h-full max-h-screen w-72 bg-primary text-on-primary p-0 border-l border-outline-variant backdrop:bg-primary/50">
+    <div class="p-gutter-lg border-b border-on-primary/15 flex items-center justify-between"><span class="font-headline text-title-md">بناء — Binaa</span><button type="button" onclick="this.closest(&#39;dialog&#39;).close()" class="w-8 h-8 rounded flex items-center justify-center"><span class="material-symbols-outlined">close</span></button></div>
+    <nav class="p-gutter-md flex flex-col gap-gutter-xs">
+      <a href="../dashboard/Dashboard.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">لوحة التحكم</a>
+      <a href="../projects-list/ProjectsList.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">المشاريع</a>
+      <a href="../planning/Planning.html" class="px-gutter-md py-gutter-sm rounded bg-on-primary/10 text-on-primary border-r-4 border-accent font-label text-label-lg">التخطيط</a>
+      <a href="../daily-reports/DailyReportsList.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">التقارير اليومية</a>
+      <a href="../metres/Metres.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">الكميات — Métrés</a>
+      <a href="../attachements/Attachements.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">كشوفات الأشغال</a>
+      <a href="../situations/Situations.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">وضعيات الأشغال</a>
+      <a href="../resources/Resources.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">الموارد</a>
+      <a href="../documents/Documents.html" class="px-gutter-md py-gutter-sm rounded text-on-primary/80 font-label text-label-lg">الوثائق</a>
+    </nav>
+  </dialog>
+
+  <script>
+    const activities = [
+      { id: 1, name: 'تثبيت الورشة والرفع الطبوغرافي', start: '2026-02-15', end: '2026-03-10', resp: 'م. كريم بن علي', progress: 100, status: 'مكتمل', offset: 0, width: 18 },
+      { id: 2, name: 'أشغال الحفر والتسوية العامة (Terrassement)', start: '2026-03-11', end: '2026-05-20', resp: 'يوسف منصوري', progress: 100, status: 'مكتمل', offset: 15, width: 25 },
+      { id: 3, name: 'وضع طبقة الأساس الحصوية (GNT 0/31.5)', start: '2026-05-21', end: '2026-08-15', resp: 'م. كريم بن علي', progress: 85, status: 'قيد التنفيذ', offset: 38, width: 30 },
+      { id: 4, name: 'تركيب حواف الأرصفة الخرسانية (Bordures T2)', start: '2026-07-10', end: '2026-10-10', resp: 'نصر الدين قاسمي', progress: 55, status: 'قيد التنفيذ', offset: 55, width: 28 },
+      { id: 5, name: 'فرش طبقة السير الأسفلتية (Béton Bitumineux)', start: '2026-09-15', end: '2026-11-25', resp: 'م. كريم بن علي', progress: 20, status: 'متأخر', offset: 72, width: 28 }
+    ];
+    let currentFilter = 'all';
+    let editingId = null;
+
+    function barColor(st) {
+      if (st === 'مكتمل') return 'bg-primary';
+      if (st === 'متأخر') return 'bg-accent';
+      return 'bg-secondary';
+    }
+    function badgeClass(st) {
+      if (st === 'مكتمل') return 'bg-success-container text-on-success-container';
+      if (st === 'متأخر') return 'bg-accent-container text-on-accent-container border border-accent';
+      return 'bg-secondary-container text-on-secondary-container';
+    }
+    function renderPlanning() {
+      const filtered = activities.filter(a => currentFilter === 'all' || a.status === currentFilter);
+      const gantt = document.getElementById('gantt-rows');
+      const list = document.getElementById('list-rows');
+      gantt.innerHTML = filtered.map(a => `
+        <div onclick="openActivityModal(${a.id})" class="grid grid-cols-12 items-center px-gutter-md py-gutter-md hover:bg-surface-container-low cursor-pointer">
+          <div class="col-span-4 pl-2">
+            <div class="font-title text-title-sm text-on-surface">${a.name}</div>
+            <div class="font-body text-body-sm text-on-surface-variant">${a.resp}</div>
+          </div>
+          <div class="col-span-2 text-center font-mono text-mono-sm text-on-surface-variant tabular-nums">${a.start} → ${a.end}</div>
+          <div class="col-span-5 px-gutter-sm">
+            <div class="relative h-6 bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden">
+              <div class="absolute top-1 bottom-1 rounded-sm ${barColor(a.status)} flex items-center justify-end px-1" style="right:${a.offset}%; width:${a.width}%">
+                <span class="font-mono text-[10px] text-white tabular-nums">${a.progress}%</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-1 text-left">
+            <span class="px-2 py-0.5 rounded-sm font-label text-label-sm ${badgeClass(a.status)}">${a.status}</span>
+          </div>
+        </div>
+      `).join('');
+
+      list.innerHTML = filtered.map(a => `
+        <tr class="hover:bg-surface-container-low">
+          <td class="px-gutter-md py-gutter-sm font-title text-title-sm">${a.name}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">${a.start}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">${a.end}</td>
+          <td class="px-gutter-md py-gutter-sm font-body text-body-sm">${a.resp}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">${a.progress}%</td>
+          <td class="px-gutter-md py-gutter-sm"><span class="px-2 py-0.5 rounded-sm font-label text-label-sm ${badgeClass(a.status)}">${a.status}</span></td>
+          <td class="px-gutter-md py-gutter-sm"><button type="button" onclick="openActivityModal(${a.id})" class="px-2 py-1 rounded bg-primary text-on-primary font-label text-label-sm">تحديث</button></td>
+        </tr>
+      `).join('');
+    }
+    function switchView(v) {
+      document.getElementById('view-gantt').hidden = v !== 'gantt';
+      document.getElementById('view-list').hidden = v !== 'list';
+      document.getElementById('btn-view-gantt').className = v === 'gantt' ? 'px-gutter-sm py-1 rounded bg-primary text-on-primary font-label text-label-md' : 'px-gutter-sm py-1 rounded text-on-surface-variant font-label text-label-md';
+      document.getElementById('btn-view-list').className = v === 'list' ? 'px-gutter-sm py-1 rounded bg-primary text-on-primary font-label text-label-md' : 'px-gutter-sm py-1 rounded text-on-surface-variant font-label text-label-md';
+    }
+    function filterActivities(st, btn) {
+      currentFilter = st;
+      document.querySelectorAll('.act-filter').forEach(b => b.className = 'act-filter px-gutter-md py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-md');
+      btn.className = 'act-filter px-gutter-md py-1.5 rounded bg-primary text-on-primary font-label text-label-md';
+      renderPlanning();
+    }
+    function openActivityModal(id) {
+      const a = activities.find(x => x.id === id);
+      editingId = id;
+      document.getElementById('modal-act-title').textContent = a.name;
+      document.getElementById('modal-act-meta').textContent = `المسؤول: ${a.resp} • الفترة: ${a.start} إلى ${a.end}`;
+      document.getElementById('modal-act-progress').value = a.progress;
+      document.getElementById('modal-act-status').value = a.status;
+      document.getElementById('activity-modal').showModal();
+    }
+    function saveActivityProgress(e) {
+      e.preventDefault();
+      const a = activities.find(x => x.id === editingId);
+      a.progress = Math.min(100, Math.max(0, Number(document.getElementById('modal-act-progress').value)));
+      a.status = document.getElementById('modal-act-status').value;
+      document.getElementById('activity-modal').close();
+      renderPlanning();
+    }
+    renderPlanning();
+  </script>
+
+
+</body></html>

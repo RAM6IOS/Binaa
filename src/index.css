@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-concrete: #F3F0E8;
+  --color-graphite: #252D30;
+  --color-olive: #788575;
+  --color-safety-orange: #E99A38;
+
+  --color-primary: #252D30;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #DCE4E8;
+  --color-on-primary-container: #151D20;
+
+  --color-secondary: #556253;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #D9E6D4;
+  --color-on-secondary-container: #131E13;
+
+  --color-accent: #E99A38;
+  --color-on-accent: #252D30;
+  --color-accent-container: #FFEEDF;
+  --color-on-accent-container: #482900;
+
+  --color-surface: #F3F0E8;
+  --color-surface-container-low: #FEFCF8;
+  --color-surface-container: #FFFFFF;
+  --color-surface-container-high: #E5E2DA;
+
+  --color-on-surface: #252D30;
+  --color-on-surface-variant: #5F5E58;
+  --color-outline: #787771;
+  --color-outline-variant: #C9C6BF;
+
+  --color-error: #B91C1C;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFEDEA;
+  --color-on-error-container: #690005;
+
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #C5FFCA;
+  --color-on-success-container: #003916;
+
+  --font-display: "IBM Plex Sans Arabic", sans-serif;
+  --font-headline: "IBM Plex Sans Arabic", sans-serif;
+  --font-title: "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", sans-serif;
+  --font-label: "IBM Plex Sans Arabic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  aside,
+  header button,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}
